@@ -14,11 +14,11 @@ Each of the above named environments has a different use-case, and with it, cert
 In short, it's pretty simple, and can be answered with one of two questions:
 
 - Is it static, common to all environments, and will probably not change regardless which environment you're dealing with?
--- If so, it goes in Terraform. Declare it part of the infrastructure and just be done with it.
--- If not, put it in the deployer code wrapped in sufficient logic to result in whatever variable declarations are required to allow Terraform to just do its thing.
+  - If so, it goes in Terraform. Declare it part of the infrastructure and just be done with it.
+  - If not, put it in the deployer code wrapped in sufficient logic to result in whatever variable declarations are required to allow Terraform to just do its thing.
 - Is it highly variable, dynamic, subject to change between environments, or dynamically discernible in a programmatic manner?
--- If so, put it in the deployer code wrapped in sufficient logic to result in whatever variable declarations are required to allow Terraform to just do its thing.
--- If not, it goes in Terraform. Declare it part of the infrastructure and just be done with it.
+  - If so, put it in the deployer code wrapped in sufficient logic to result in whatever variable declarations are required to allow Terraform to just do its thing.
+  - If not, it goes in Terraform. Declare it part of the infrastructure and just be done with it.
 
 ## Why a combination of Boto3 + Terraform?
 
