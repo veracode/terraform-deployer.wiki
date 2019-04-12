@@ -8,7 +8,7 @@ We are just a few Veracoders (for now, we hope to expand the team!) who got frus
 Together, we are attempting at making something which works across teams and projects in a generic manner such that all teams can (if they choose to) use the same tools and work-flows to solve their unique problems. This should allow teams to exchange members freely and get up to speed quickly with things like workflow, testing, upgrades, deployments, etc.
 
 Architectural Discussions
-- [Deployer Architecture]
+- [Deployer Architecture](deployer architecture
 - [Terraform Architecture]
 - Individual Application Repository Layout
   - Application Source Code
