@@ -9,7 +9,7 @@ Together, we are attempting at making something which works across teams and pro
 
 Architectural Discussions
 - [Deployer Architecture](deployer architecture)
-- [Terraform Architecture]
+- [Terraform Architecture](terraform architecture)
 - Individual Application Repository Layout
   - Application Source Code
   - Automated Build Environment
@@ -17,7 +17,7 @@ Architectural Discussions
   - Infrastructure & Deployment Configuration Code
 
 HOW-TOs
-- [Basic Usage]
-- [Deploy from your desktop]
-- Clean up after a failed pipeline
-- Use the deployer in a pipeline
+- [Basic Usage](basic usage)
+- [Deploy from your desktop](desktop deployment)
+- [Clean up after a failed pipeline](clean up)
+- [Use the deployer in a pipeline](pipeline deployment)
