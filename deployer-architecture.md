@@ -1,4 +1,5 @@
-What is the Deployer?
+# What is the Deployer?
+
 The Deployer itself is nothing more than a python-based wrapper around Terraform. The purpose of this wrapper is isolate the basic infrastructure a team designs in Terraform from the logic required to deploy that infrastructure. What exactly does that mean? Let's take a step back and look first at what Terraform does and doesn't do well.
 
 Terraform is a essentially declarative domain specific language which allows you to define your cloud-based architecture in a programming language like syntax. However, the down side of this is there there are not conditionals, looping constructs, variables, or any of the niceties we're used to with a normal programming syntax.  There is minimal support for things like arrays and hashes (what python calls dicts), one can approximate looping with a minor, but clever hack, and can approximate a rudimentary conditional by assuming a particular variable is a binary value and combining it with the loop-approximating hack.  But just from that description alone, you should be able to figure out these things are best not done to begin with.
