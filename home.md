@@ -1,6 +1,4 @@
-Welcome to Veracode Terraform-Deployer
-
-Welcome to the see-and-deploy Wiki, where you can (hopefully) find all the information you need about the projects.  The goal of Veracode terraform-deployer is to offer a generic gitlab-based project to bootstrap you and your team into AWS.  We offer a very basic Python-based deployer application which wraps around Terraform as the infrastructure orchestration piece, and allows you to add your applications, complete with their configuration management code, infrastructure code, and anything else necessary, as simple plugins to the deployer itself.
+Welcome to Seek & Deploy Terraform-Deployer Wiki, where you can (hopefully) find all the information you need about the projects.  The goal of Veracode terraform-deployer is to offer a generic gitlab-based project to bootstrap you and your team into AWS.  We offer a very basic Python-based deployer application which wraps around Terraform as the infrastructure orchestration piece, and allows you to add your applications, complete with their configuration management code, infrastructure code, and anything else necessary, as simple plugins to the deployer itself.
 
 About us
 We are just a few Veracoders (for now, we hope to expand the team!) who got frustrated with the disjointed way every project approached solving identical problems in different ways which were incompatible with each other. 
