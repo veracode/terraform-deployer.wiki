@@ -152,13 +152,13 @@ $
 
 # Setting up the "mock runner" environment for *Gitlab*
 
-On Gitlab "runners" (the Docker containers that run the pipelines) the code repo (for which the runner has been invoked to "run a pipeline for") is checked out to a standad place "on disk". That path is of the form: `/builds/<gitlab group name>/<github project name>`. So for example, for jobservice, the "on disk" location on a runner would be: /builds/was-job-runtime/was-jobservice-server.  Therefore, we need to create that base location for the deployer to clone the repository into and then clone the repository into it.
+On Gitlab "runners" (the Docker containers that run the pipelines) the code repo (for which the runner has been invoked to "run a pipeline for") is checked out to a standad place "on disk". That path is of the form: `/builds/<gitlab group name>/<github project name>`. So for example, for jobservice, the "on disk" location on a runner would be: /builds/some_group/ephemeral_service.  Therefore, we need to create that base location for the deployer to clone the repository into and then clone the repository into it.
 
 1.  Create the directory hierarchy and clone the code repository:
 ```
-$ mkdir -p /builds/was-job-runtime	
+$ mkdir -p /builds/some_group
 $ sudo chown -R <your username> /builds
-$ cd /builds/was-job-runtime
+$ cd /builds/some_group
 $ git clone --recursive git@github.com/veracode/core-infrastructure.git
 ```
 
@@ -190,7 +190,7 @@ If the environment variable API_TOKEN is set in your environment, AND the deploy
 
 ```
 {
-    "terraform" : "https://github-ci-token:API_TOKEN@github.com/veracode/was-common/was-core-infrastructure.git",
+    "terraform" : "https://github-ci-token:API_TOKEN@github.com/veracode/seek-and-deploy/core-infrastructure.git",
 ...
 }
 ```
@@ -202,9 +202,12 @@ it will replace the string 'API_TOKEN' with the value of the environment variabl
 Generate a config file for both the “pre-existing” environment *and* the service environment:
 
 ```
-$ ./bin/gen_config -c /builds/was-job-runtime/was-jobservice-server/deploy/config/deploy_shared_template.json --var '{ "environment": { "name": "dev'${GITHUB_USER_ID}'" } }' -o /builds/was-job-runtime/was-jobservice-server/launch_configs/deploy_shared_.json
-$ ./bin/gen_config -c /builds/was-job-runtime/was-jobservice-server/deploy/config/deploy_jobservice_shared.json --var '{ "environment": { "name": "dev'${GITHUB_USER_ID}'", "version": "GET_NEXT" } }' -o /builds/was-job-runtime/was-jobservice-server/launch_configs/deploy_jobservice_.json
+$ ./bin/gen_config -c /builds/seek-and-deploy/core-infrastructure/deploy/config/deploy_shared_template.json --var '{ "environment": { "name": "dev'${GITHUB_USER_ID}'" } }' -o /builds/seek-and-deploy/core-infrastructure/launch_configs/deploy_shared_.json
+
+$ ./bin/gen_config -c /builds/some/ephemeral_service/deploy/config/deploy_ephemeral_shared.json --var '{ "environment": { "name": "dev'${GITHUB_USER_ID}'", "version": "GET_NEXT" } }' -o /builds/some/ephemeral_service/launch_configs/deploy_ephemeral.json
 $
+
+
 ```
 
 If you look carefully you'll notice each gen_config line is slightly different. The second one has an "environment version" defined (you'll also notice that this string is JSON, both the gen_config and deployer utilities can be passed strings of legal JSON to override any of the elements listed in the JSON config files). The gen_config utility takes a valid JSON structured file as input and treats it as a template. There a limited number of tokens which gen_config recognizes, GET_NEXT being the one to indicate that it should first query AWS to determine which ephemeral environents already exist, then "get the next one".  These version keys are the 26 letters of the alphabet. Therefore, you could possibly have 26 different jobservices running simultaneously in your "shared" environment.
@@ -213,12 +216,12 @@ If you look carefully you'll notice each gen_config line is slightly different. 
 5. Deploy the “pre-existing” environment:
 
 ```
-$ ./bin/deployer create -v /builds/was-job-runtime/was-jobservice-server/launch_configs/deploy_shared_.json --debug
+$ ./bin/deployer create -v /builds/seek-and-deploy/core-infrastructure/launch_configs/deploy_shared.json --debug
 ```
 
 6. Deploy the "ephemeral" service environment:
 
-```$ ./bin/deployer create -v /builds/was-job-runtime/was-jobservice-server/launch_configs/deploy_jobservice_.json --debug
+```$ ./bin/deployer create -v /builds/some/ephemeral_service/launch_configs/deploy_ephemeral.json --debug
 ```
 
 *NOTE:* You must always create the “pre-existing” environment first. Once it is up, you can create the service specific ephemeral environments. You can have as many of these as you want (well, up to 26 anyway :)
@@ -246,7 +249,7 @@ As mentioned earlier, each environment (both "pre-existing" and the "ephemeral" 
 ```
 {
     "tmpdir" : "/tmp/deployer_dir",
-    "terraform" : "https://github-ci-token:API_TOKEN@github.com/veracode/was-core-infrastructure.git",
+    "terraform" : "https://github-ci-token:API_TOKEN@github.com/veracode/core-infrastructure.git",
     "aws_region": "us-east-1",
     "owner": "Veracode terraform-deployer",
     "email": "dl-noreply@veracode.com",
