@@ -2,9 +2,7 @@ Here are some basic steps which should get you started using the terraform-deplo
 
 # Installing the Deployer
 
-
 ## Prerequisites
-
 
 ### Creating a python virtual environment
 
@@ -122,7 +120,7 @@ xt
 ```
 
 ## Installing the deployer using pip install
-NOTE: This doesn't actually work yet, since I haven't started uploading the package to PyPi.)
+*NOTE:* This doesn't actually work yet, since I haven't started uploading the package to PyPi.)
 
 This is likely the easiest, mode expedient route.  It is also advisable to create a virtual environment for this route as well, though not absolutely necessary.
 
@@ -156,7 +154,7 @@ $
 
 On Gitlab "runners" (the Docker containers that run the pipelines) the code repo (for which the runner has been invoked to "run a pipeline for") is checked out to a standad place "on disk". That path is of the form: `/builds/<gitlab group name>/<github project name>`. So for example, for jobservice, the "on disk" location on a runner would be: /builds/was-job-runtime/was-jobservice-server.  Therefore, we need to create that base location for the deployer to clone the repository into and then clone the repository into it.
 
-1. Create the directory hierarchy and clone the code repository:
+1.  Create the directory hierarchy and clone the code repository:
 ```
 $ mkdir -p /builds/was-job-runtime	
 $ sudo chown -R <your username> /builds
@@ -176,13 +174,11 @@ $ export GITLAB_USER_ID=66
 We do this because many people may be running a development environment, and rather than stand up a static shared environment we create unique "shared environments" (even though they're not really shared) which won't collide with anyone else's. This also allows for someone to develop and evolve the "core infrastructure" code as well and test this on a branch without negatively affecting other developers who may not want their infrastructure to break while working on other things and depending on the core infrastructure to "just work".
 
 
-2. Create a Github API_TOKEN here: https://github.com/veracode/profile/personal_access_tokens
+2.  Create a Github API_TOKEN here: https://github.com/veracode/profile/personal_access_tokens
 
 This is used to clone repositories from github using the https method (as opposed to ssh, or other protocols). This is how the pipelines can clone repositories other than the one for which a given pipeline is running. The pipelines (should) already have an API_TOKEN variable set for the runners to use. Because we are mocking out how the runner operates, we're going to do the same, even though it's not strictly necessary (but how to use the deployer without this is outside the scope here, so just do this and move on (smile)
 
-
-Export the API_TOKEN as an environment variable
-
+3.  Export the API_TOKEN as an environment variable.
 
 Consider the scenario where an ephemeral, application-based infrastructure being launched into a pre-existing, shared infrastructure. In the case of a development pipeline, each developer may want to have things isolated such that they each have their own "pre-existing" infrastructure, which is launched just prior to deploying the ephemeral, service-based infrastructure. To accomplish this, a pipeline being run from the service/application repository would only have access to that repository. If the "shared" infrastructure code is in a different repository, the Github runner has no access to that, and therefore, the deployer can't find it since it's not there.  To get around this, we export an API_TOKEN in Github which allows us to check out that repository.  When deploying from our desktop and trying to mock the Github runner environment, we must do the same thing.
 
@@ -201,7 +197,7 @@ If the environment variable API_TOKEN is set in your environment, AND the deploy
 
 it will replace the string 'API_TOKEN' with the value of the environment variable of the same name.  This allows the deployer to check code out of Github directly. Github runners can only access the code repository for the repository the pipeline was generated from. Therefore, if you're attempting to run a pipeline for projectB, which has a dependency on projectA, and you need to checkout projectA first, the runner has no way of doing this without authentication. The API_TOKEN is that authentication. 
 
-3. Configuration and deployment of the environments
+4.  Configuration and deployment of the environments
 
 Generate a config file for both the “pre-existing” environment *and* the service environment:
 
@@ -214,20 +210,20 @@ $
 If you look carefully you'll notice each gen_config line is slightly different. The second one has an "environment version" defined (you'll also notice that this string is JSON, both the gen_config and deployer utilities can be passed strings of legal JSON to override any of the elements listed in the JSON config files). The gen_config utility takes a valid JSON structured file as input and treats it as a template. There a limited number of tokens which gen_config recognizes, GET_NEXT being the one to indicate that it should first query AWS to determine which ephemeral environents already exist, then "get the next one".  These version keys are the 26 letters of the alphabet. Therefore, you could possibly have 26 different jobservices running simultaneously in your "shared" environment.
 
 
-4. Deploy the “pre-existing” environment:
+5. Deploy the “pre-existing” environment:
 
 ```
 $ ./bin/deployer create -v /builds/was-job-runtime/was-jobservice-server/launch_configs/deploy_shared_.json --debug
 ```
 
-5. Deploy the "ephemeral" service environment:
+6. Deploy the "ephemeral" service environment:
 
 ```$ ./bin/deployer create -v /builds/was-job-runtime/was-jobservice-server/launch_configs/deploy_jobservice_.json --debug
 ```
 
 *NOTE:* You must always create the “pre-existing” environment first. Once it is up, you can create the service specific ephemeral environments. You can have as many of these as you want (well, up to 26 anyway :)
 
-6. Destroying/Tearing down what you've built
+7. Destroying/Tearing down what you've built
 
 In order to destroy the pre-existing environments, you need to first destroy all the service specific environments first. Therefore, you need to destroy them in reverse order. For example, to create you run:
 
@@ -243,7 +239,7 @@ $ ./bin/deployer destroy -v .../deploy_ervice_.json
 $ ./bin/deployer destroy -v .../deploy_shared_.json
 ``` 
 
-# Changing the environment configuration files
+8.  Changing the environment configuration files
 
 As mentioned earlier, each environment (both "pre-existing" and the "ephemeral" service-specific) has a basic configuration template file. These are stored in <service repo>/deploy/config/deploy_<descriptor>_.json (in a github pipeline, the last '_' is replaced with "${GITHUB_PIPELINE_ID}").  For example, the "shared environment" configuration template (located in: *deploy/config/deploy_shared_template.json*) looks like this:
 
