@@ -17,7 +17,7 @@ At this time, however, it's just me. The Sole-Maintainer of "Seek-and-Deploy". I
 
 Lastly, I welcome any and all discussion as well as Merge Requests.
 
-Architectural Discussions
+# Architectural Discussions
 - [Deployer Architecture](deployer architecture)
 - [Terraform Architecture](terraform architecture)
 - Individual Application Repository Layout
@@ -26,7 +26,7 @@ Architectural Discussions
   - Configuration Management Code
   - Infrastructure & Deployment Configuration Code
 
-HOW-TOs
+# HOW-TOs
 - [Basic Usage](basic usage)
 - [Deploy from your desktop](desktop deployment)
 - [Clean up after a failed pipeline](clean up)
