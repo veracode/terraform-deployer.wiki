@@ -27,7 +27,7 @@ Lastly, I welcome any and all discussion as well as Merge Requests.
   - Infrastructure & Deployment Configuration Code
 
 # HOW-TOs
-- [Basic Usage](Basic Usage)
-- [Deploy from your desktop](Desktop Deployment)
-- [Clean up after a failed pipeline](clean up)
-- [Use the deployer in a pipeline](pipeline deployment)
+- Basic Usage
+- Deploy from your desktop
+- Clean up after a failed pipeline
+- Use the deployer in a pipeline
