@@ -1,8 +1,12 @@
 Here are some basic steps which should get you started using the terraform-deployer deployer from your desktop.   In this exercise, I use a generic project as an example. I also demonstrate how to use the deployer to deploy a service into a pre-existing environment by first deploying that pre-existing environment.  This is done in order show how you might deploy a service into a shared infrastructure which you might not have control over, or which someone else may have created to be shared across multiple teams. In these cases, you would skip the deployment of the pre-existing environment (because it already exists) and you'd simply have your service refer to a pre-existing state file containing all the data necessary to launch your service into that environment.
 
 # Installing the Deployer
-##Prerequisites
-###Creating a python virtual environment
+
+
+## Prerequisites
+
+
+### Creating a python virtual environment
 
 I recommend using pyenv plus the pyenv-virtuallenv plugin. Resources here:
 
@@ -13,7 +17,8 @@ This is a good practice whether or not your plan on working on the deployer itse
 
 Make sure you create your python virtual environment with python version 2.7.x.  The deployer does not work with python 3.x yet.
 
-###Install the AWS CLI tools
+### Install the AWS CLI tools
+
 Follow the direction to install inside the virtualenv: https://docs.aws.amazon.com/cli/latest/userguide/awscli-install-virtualenv.html
 
 This should be done from inside the Python virtualenv you just created. For example:
@@ -51,6 +56,7 @@ aws_secret_access_key=YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 Get that from here. The currently supported version .0.10.6. The latest versions (0.11.x) may work, but are completely untested at this time.  This is a zip file, so just unzip it in place to some directory in your shell path.  I usually place it in /usr/local/bin.
 
 ## Optional but really nice to have tools
+
 ### SAWS
 SAWS is a really nice-to-have tool. It's a console-based, aws cli tool which has command completion, command recall, and command editing features.  Use pip install for this from within your new virtual environment.
 
