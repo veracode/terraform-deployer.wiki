@@ -320,4 +320,6 @@ In the first config, you'll notice a line like this:
     "terraform" : "https://github-ci-token:API_TOKEN@github.com/veracode/core-infrastructure.git",
 ```
 
-When running the deployer, this is the line which tells the utility where the code repository exists for whatever the deployer is operating on.  In this example you'll also notice the use of API_TOKEN.  The deployer will extract this value from the environment variable and replace this token with it, thereby allowing the deployer to clone a repository different from the one which invoked the runner it is currently executing under.  See the terraform-deployer documentation for more detailed information about the variables contained in this file: https://github.com/veracode/terraform-deployer/deployer)
+When running the deployer, this is the line which tells the utility where the code repository exists for whatever the deployer is operating on.  In this example you'll also notice the use of API_TOKEN.  The deployer will extract this value from the environment variable and replace this token with it, thereby allowing the deployer to clone a repository different from the one which invoked the runner it is currently executing under.
+
+See the terraform-deployer documentation for more detailed information about the variables contained in this file: https://github.com/veracode/terraform-deployer/deployer)
